@@ -1,0 +1,85 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:IncidentAnalyzerAvalonia.ViewModels"
+        x:Class="IncidentAnalyzerAvalonia.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="1350"
+        Height="900"
+        Title="Incident Analyzer"
+        WindowStartupLocation="CenterScreen">
+
+  <Grid RowDefinitions="Auto,*,Auto" ColumnDefinitions="1.35*,1*"
+        Margin="14">
+
+    <Border Grid.Row="0" Grid.ColumnSpan="2" Padding="0,0,0,12">
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <TextBlock Text="{Binding CurrentUsername, StringFormat=User: {0}}"
+                   VerticalAlignment="Center"
+                   FontWeight="Bold" />
+        <Button Content="Open File" Command="{Binding OpenFileCommand}" Width="110" />
+        <Button Content="Analyze + Save" Command="{Binding AnalyzeCommand}" Width="140" />
+        <Button Content="Clear" Command="{Binding ClearCommand}" Width="100" />
+        <Button Content="{Binding ThemeLabel, StringFormat=Theme: {0}}" Command="{Binding ToggleThemeCommand}" Width="120" />
+      </StackPanel>
+    </Border>
+
+    <GroupBox Grid.Row="1" Grid.Column="0" Header="Logs" Margin="0,0,12,12">
+      <TextBox Text="{Binding Logs}"
+               AcceptsReturn="True"
+               TextWrapping="NoWrap"
+               HorizontalScrollBarVisibility="Auto"
+               VerticalScrollBarVisibility="Auto"
+               FontFamily="Cascadia Code, Consolas, monospace" />
+    </GroupBox>
+
+    <Grid Grid.Row="1" Grid.Column="1" RowDefinitions="Auto,240,*" Margin="0,0,0,12">
+      <GroupBox Header="Summary" Margin="0,0,0,12">
+        <StackPanel Margin="10" Spacing="8">
+          <TextBlock Text="{Binding TotalLines, StringFormat=Total Lines: {0}}" />
+          <TextBlock Text="{Binding TotalErrors, StringFormat=Total Errors: {0}}" />
+          <TextBlock Text="{Binding Severity, StringFormat=Severity: {0}}" />
+        </StackPanel>
+      </GroupBox>
+
+      <GroupBox Grid.Row="1" Header="Suspicious IPs" Margin="0,0,0,12">
+        <DataGrid ItemsSource="{Binding SuspiciousIps}"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="IP" Binding="{Binding Ip}" Width="*" />
+            <DataGridTextColumn Header="Attempts" Binding="{Binding Attempts}" Width="120" />
+            <DataGridTextColumn Header="Reason" Binding="{Binding Reason}" Width="2*" />
+          </DataGrid.Columns>
+        </DataGrid>
+      </GroupBox>
+
+      <Grid Grid.Row="2" ColumnDefinitions="1*,1*" ColumnSpacing="12">
+        <GroupBox Grid.Column="0" Header="Recommendations">
+          <TextBox Text="{Binding RecommendationsText}"
+                   IsReadOnly="True"
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   VerticalScrollBarVisibility="Auto" />
+        </GroupBox>
+
+        <GroupBox Grid.Column="1" Header="Top Error Lines">
+          <TextBox Text="{Binding TopErrorsText}"
+                   IsReadOnly="True"
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   VerticalScrollBarVisibility="Auto" />
+        </GroupBox>
+      </Grid>
+    </Grid>
+
+    <GroupBox Grid.Row="2" Grid.ColumnSpan="2" Header="My History">
+      <ListBox ItemsSource="{Binding HistoryItems}">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:HistoryItemViewModel">
+            <TextBlock Text="{Binding Summary}" />
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </GroupBox>
+  </Grid>
+</Window>

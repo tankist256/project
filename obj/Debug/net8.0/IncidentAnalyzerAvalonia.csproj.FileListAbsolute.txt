@@ -1,0 +1,10 @@
+/home/tankist256/Documents/projectmy/obj/Debug/net8.0/IncidentAnalyzerAvalonia.csproj.AssemblyReference.cache
+/home/tankist256/Documents/projectmy/obj/Debug/net8.0/Avalonia/Resources.Inputs.cache
+/home/tankist256/Documents/projectmy/obj/Debug/net8.0/Avalonia/resources
+/home/tankist256/Documents/projectmy/obj/Debug/net8.0/IncidentAnalyzerAvalonia.GeneratedMSBuildEditorConfig.editorconfig
+/home/tankist256/Documents/projectmy/obj/Debug/net8.0/IncidentAnalyzerAvalonia.AssemblyInfoInputs.cache
+/home/tankist256/Documents/projectmy/obj/Debug/net8.0/IncidentAnalyzerAvalonia.AssemblyInfo.cs
+/home/tankist256/Documents/projectmy/obj/Debug/net8.0/IncidentAnalyzerAvalonia.csproj.CoreCompileInputs.cache
+/home/tankist256/Documents/projectmy/obj/Debug/net8.0/IncidentAnalyzerAvalonia.dll
+/home/tankist256/Documents/projectmy/obj/Debug/net8.0/refint/IncidentAnalyzerAvalonia.dll
+/home/tankist256/Documents/projectmy/obj/Debug/net8.0/IncidentAnalyzerAvalonia.pdb

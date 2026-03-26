@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="IncidentAnalyzerAvalonia.Views.LoginWindow"
+        Width="430"
+        Height="280"
+        Title="Incident Analyzer - Login"
+        WindowStartupLocation="CenterScreen">
+  <Border Padding="20">
+    <StackPanel Spacing="12">
+      <TextBlock Text="Incident Analyzer"
+                 FontSize="24"
+                 FontWeight="Bold" />
+
+      <TextBlock Text="Username" />
+      <TextBox Text="{Binding Username}" />
+
+      <TextBlock Text="Password" />
+      <TextBox Text="{Binding Password}" PasswordChar="*" />
+
+      <StackPanel Orientation="Horizontal" Spacing="10">
+        <Button Content="Login" Command="{Binding LoginCommand}" Width="110" />
+        <Button Content="Register" Command="{Binding RegisterCommand}" Width="110" />
+      </StackPanel>
+
+      <TextBlock Text="{Binding Status}" TextWrapping="Wrap" />
+    </StackPanel>
+  </Border>
+</Window>
